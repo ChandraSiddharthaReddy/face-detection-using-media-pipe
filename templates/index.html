@@ -3,50 +3,56 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FACE.AI | MediaPipe Face Detection</title>
+  <meta name="theme-color" content="#080b10">
+  <title>FACE.AI | Enhanced MediaPipe Face Detection</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
   <header class="navbar">
     <a class="logo" href="#home">FACE<span>.AI</span></a>
-    <nav><a href="#home">Home</a><a href="#detection">Detection</a><a href="#about">About</a></nav>
+    <nav><a href="#home">Home</a><a href="#detection">Live Detection</a><a href="#about">About</a></nav>
     <span class="status"><i></i> LOCAL SYSTEM</span>
   </header>
 
   <main>
     <section class="hero" id="home">
-      <p class="eyebrow">AI VISION PROTOTYPE / 01</p>
-      <h1>Face Detection<br><span>Using MediaPipe</span></h1>
-      <p class="intro">A real-time webcam face detection demo built with Python, Flask, OpenCV and MediaPipe.</p>
-      <a class="button" href="#detection">Start Detection ↘</a>
+      <p class="eyebrow">COMPUTER VISION / ENHANCED BUILD</p>
+      <h1>Face Detection<br><span>Performance Lab</span></h1>
+      <p class="intro">Real-time face detection with live FPS monitoring, confidence scores and a configurable camera pipeline.</p>
+      <a class="button" href="#detection">Open Live Detection ↘</a>
       <div class="stats">
-        <div><strong>LIVE</strong><small>Camera input</small></div>
-        <div><strong>AI</strong><small>MediaPipe</small></div>
-        <div><strong>LOCAL</strong><small>Frame processing</small></div>
+        <div><strong>LIVE FPS</strong><small>Smoothed processing rate</small></div>
+        <div><strong>CONFIDENCE</strong><small>Detection threshold setting</small></div>
+        <div><strong>LOCAL</strong><small>On-device webcam processing</small></div>
       </div>
     </section>
 
     <section class="section" id="detection">
-      <p class="eyebrow">LIVE MODULE / 02</p>
+      <p class="eyebrow">LIVE MODULE / 01</p>
       <h2>Detection Dashboard</h2>
       <div class="camera">
-        <div class="camera-head"><span>CAM_01 // FACE SCANNER</span><span>● READY</span></div>
+        <div class="camera-head"><span>CAM_01 // FACE SCANNER</span><span class="live-label">● LIVE FEED</span></div>
         <div class="screen">
-          <img src="{{ url_for('video_feed') }}" alt="Live webcam feed with MediaPipe face detections">
+          <img src="{{ url_for('video_feed') }}" alt="Live webcam feed with face boxes, confidence scores, face count and FPS">
         </div>
-        <p class="hint">If the feed does not appear, check that a webcam is connected and that your operating system allows Python to use it.</p>
+        <div class="camera-info">
+          <div><small>INPUT SIZE</small><strong>{{ camera_width }} × {{ camera_height }}</strong></div>
+          <div><small>MIN CONFIDENCE</small><strong>{{ '%.2f'|format(confidence) }}</strong></div>
+          <div><small>MODEL RANGE</small><strong>{{ model_range }}</strong></div>
+        </div>
+        <p class="hint">FPS and face count are displayed on the video. If the feed does not appear, check camera permissions and close other apps using the webcam.</p>
       </div>
     </section>
 
     <section class="section" id="about">
-      <p class="eyebrow">PROJECT OVERVIEW / 03</p>
-      <h2>Powered by Computer Vision</h2>
-      <p class="intro">MediaPipe Face Detection locates faces in each webcam frame. The application draws detection annotations and displays the number of detected faces. It detects face locations; it does not identify who a person is.</p>
+      <p class="eyebrow">SYSTEM DETAILS / 02</p>
+      <h2>What changed?</h2>
       <div class="cards">
-        <article><small>01 / REAL-TIME</small><h3>Live processing</h3><p>Processes frames from the connected webcam.</p></article>
-        <article><small>02 / PRIVACY</small><h3>Local camera</h3><p>Frames are processed by the local Python application and are not intentionally uploaded or stored.</p></article>
-        <article><small>03 / AI</small><h3>MediaPipe</h3><p>Uses MediaPipe Face Detection with OpenCV for camera capture and display.</p></article>
+        <article><small>01 / PERFORMANCE</small><h3>FPS monitoring</h3><p>Displays a smoothed live FPS estimate and uses a small camera buffer to reduce stale-frame delay.</p></article>
+        <article><small>02 / DETECTION</small><h3>Confidence labels</h3><p>Shows a confidence score beside each detected face. The threshold can be tuned for the camera environment.</p></article>
+        <article><small>03 / CAMERA</small><h3>Configurable input</h3><p>Camera index, input resolution and model range can be adjusted with environment variables.</p></article>
       </div>
+      <p class="notice">Face detection locates faces; it does not identify people. Results vary with lighting, camera quality, distance, pose and occlusion. A higher confidence threshold can reduce false detections but may also miss some faces.</p>
     </section>
   </main>
   <footer><strong>FACE<span>.AI</span></strong><span>Python · Flask · OpenCV · MediaPipe</span></footer>
